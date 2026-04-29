@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>反向圆角实现</title>
+    <style>
+        .chatBox {
+            background: linear-gradient(90deg, #489FF2 0%, #275DEC 100%);
+            max-width: 300px;
+            min-width: 120px;
+            margin: 100px auto;
+            position: relative;
+            padding: 16px;
+            color: #fff;
+            font-size: 14px;
+            font-family: sans-serif;
+            border-radius: 16px 0px 16px 16px;
+        }
+
+        .chatBox::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: -16px;
+            /* 宽度和圆角半径一致 */
+            width: 16px;
+            height: 16px;
+            background-color: #275DEC;
+
+            /* 4. 关键：遮罩逻辑 */
+            /* 我们要在 16x16 的正方形里，以右下角(100% 100%)为圆心画一个透明圆 */
+            /* 这样剩下的部分就是左上角的“钩子”形状 */
+            -webkit-mask-image: radial-gradient(circle at 100% 100%, transparent 16px, #000 16.5px);
+            mask-image: radial-gradient(circle at 100% 100%, transparent 16px, #000 16.5px);
+        }
+    </style>
+</head>
+
+<body style="background: linear-gradient(90deg, #fff 0%, #aaa 100%);">
+    <div class="chatBox">
+        少年不识愁滋味，爱上层楼。爱上层楼，为赋新词强说愁。
+        而今识尽愁滋味，欲说还休。欲说还休，却道“天凉好个秋”！
+    </div>
+</body>
+
+</html>
